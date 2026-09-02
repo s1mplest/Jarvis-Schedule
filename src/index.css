@@ -1,3 +1,1003 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* =============================================
+   Jarvis - 液态玻璃暗色科技风主题
+   Liquid Glass Dark Sci-Fi Theme v2.0
+   ============================================= */
+
+:root {
+  /* 背景色 */
+  --bg-primary: #0A0E17;
+  --bg-secondary: #111827;
+  --bg-tertiary: #1E293B;
+  --bg-elevated: #1E293B;
+
+  /* 主题色 */
+  --primary: #3B82F6;
+  --primary-dark: #1D4ED8;
+  --primary-light: #60A5FA;
+  --primary-glow: rgba(59, 130, 246, 0.15);
+
+  /* 强调色 */
+  --accent: #06B6D4;
+  --accent-light: #22D3EE;
+  --accent-glow: rgba(6, 182, 212, 0.15);
+
+  /* 文字色 */
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-tertiary: #64748B;
+  --text-muted: #475569;
+
+  /* 边框色 */
+  --border: #1E293B;
+  --border-light: #334155;
+
+  /* 状态色 */
+  --success: #10B981;
+  --success-glow: rgba(16, 185, 129, 0.2);
+  --warning: #F59E0B;
+  --danger: #EF4444;
+
+  /* 液态玻璃 */
+  --glass-bg: rgba(30, 41, 59, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.05);
+
+  /* 特效 */
+  --jarvis-glow: 0 0 20px rgba(59, 130, 246, 0.3);
+  --jarvis-gradient: linear-gradient(135deg, #3B82F6, #06B6D4);
+}
+
+/* =============================================
+   全局重置与基础样式
+   ============================================= */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'SF Pro Text', 'PingFang SC', system-ui, -apple-system,
+    'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* =============================================
+   动态极光背景层 (Aurora Background)
+   固定在 body 上的低透明度渐变光斑
+   ============================================= */
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(59, 130, 246, 0.08), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(6, 182, 212, 0.06), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(59, 130, 246, 0.05), transparent 50%);
+  pointer-events: none;
+  animation: aurora-drift 20s ease-in-out infinite alternate;
+}
+
+/* 噪点纹理层 - 增加真实玻璃质感 */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.025;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-2%, 1%) scale(1.05);
+  }
+}
+
+/* =============================================
+   液态玻璃效果系统 v3.0 - Apple 磨砂玻璃风格
+   ============================================= */
+
+/* 液态玻璃基础 - 用于大面积表面（Header、Nav、TitleBar）
+   Apple macOS 菜单栏风格：极浅、极高 blur */
+.liquid-glass {
+  position: relative;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 4px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* 顶部微妙高光已移除 - 仅保留 hover 光效 */
+
+/* 液态玻璃卡片 */
+.liquid-glass-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(30px) saturate(160%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+  overflow: hidden;
+}
+
+.liquid-glass-card:hover {
+  box-shadow:
+    0 8px 32px rgba(59, 130, 246, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  border-color: rgba(59, 130, 246, 0.15);
+}
+
+/* 液态玻璃光泽扫过动画 - 从左往右扫过，停留于结束位置 */
+.liquid-glass-card:hover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 35%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 65%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  background-position: 100% 0%;
+  pointer-events: none;
+  z-index: 1;
+  animation: glass-shimmer 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes glass-shimmer {
+  0% { background-position: 100% 0%; }
+  100% { background-position: 0% 0%; }
+}
+
+/* 液态玻璃面板 - 用于大面积内容容器 */
+.liquid-glass-panel {
+  position: relative;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(40px) saturate(170%);
+  -webkit-backdrop-filter: blur(40px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.15),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset;
+}
+
+/* 液态玻璃弹窗 - 用于模态框 */
+.liquid-glass-modal {
+  position: relative;
+  background: rgba(15, 20, 35, 0.72);
+  backdrop-filter: blur(50px) saturate(180%);
+  -webkit-backdrop-filter: blur(50px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(59, 130, 246, 0.05),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset;
+}
+
+/* 液态玻璃徽章 - 用于小标签 */
+.liquid-glass-badge {
+  position: relative;
+  background: rgba(59, 130, 246, 0.06);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid rgba(59, 130, 246, 0.18);
+  border-radius: 9999px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 1px 4px rgba(59, 130, 246, 0.08);
+}
+
+/* 液态玻璃输入框 */
+.liquid-glass-input {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.03) inset,
+    0 1px 4px rgba(0, 0, 0, 0.1);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.liquid-glass-input:focus,
+.liquid-glass-input:focus-within {
+  border-color: rgba(59, 130, 246, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 0 0 1px rgba(59, 130, 246, 0.1),
+    0 0 16px rgba(59, 130, 246, 0.06);
+}
+
+/* 液态玻璃按钮 */
+.liquid-glass-btn {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 2px 8px rgba(0, 0, 0, 0.12);
+  transition: all 0.2s ease;
+}
+
+.liquid-glass-btn:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(96, 165, 250, 0.25);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 2px 12px rgba(59, 130, 246, 0.12);
+}
+
+.liquid-glass-btn:active {
+  transform: scale(0.97);
+}
+
+/* 用户消息气泡 - Apple 风格蓝色磨砂 */
+.liquid-glass-bubble-user {
+  position: relative;
+  background: rgba(59, 130, 246, 0.18);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  border-radius: 18px;
+  border-bottom-right-radius: 4px;
+  box-shadow:
+    0 4px 16px rgba(59, 130, 246, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.08) inset;
+}
+
+/* AI 消息气泡 - Apple 风格浅色磨砂 */
+.liquid-glass-bubble-ai {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  border-bottom-left-radius: 4px;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset;
+}
+
+/* 液态玻璃操作按钮（建议操作等） */
+.liquid-glass-chip {
+  position: relative;
+  background: rgba(59, 130, 246, 0.06);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid rgba(59, 130, 246, 0.15);
+  border-radius: 9999px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.03) inset,
+    0 1px 4px rgba(59, 130, 246, 0.06);
+  transition: all 0.2s ease;
+}
+
+.liquid-glass-chip:hover {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(96, 165, 250, 0.3);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 2px 8px rgba(59, 130, 246, 0.1);
+}
+
+/* Jarvis 按钮 */
+.jarvis-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #ffffff;
+  background: linear-gradient(135deg, #3B82F6, #06B6D4);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease, transform 0.15s ease, opacity 0.2s ease;
+  user-select: none;
+  outline: none;
+}
+
+.jarvis-btn:hover {
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+}
+
+.jarvis-btn:active {
+  transform: scale(0.97);
+}
+
+.jarvis-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* 渐变发光分隔线 */
+.glow-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(59, 130, 246, 0.4),
+    rgba(6, 182, 212, 0.4),
+    transparent
+  );
+  border: none;
+  margin: 1rem 0;
+}
+
+/* =============================================
+   液态玻璃滚动条
+   ============================================= */
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.2);
+  border-radius: 2px;
+  backdrop-filter: blur(4px);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.4);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(59, 130, 246, 0.2) transparent;
+}
+
+/* =============================================
+   动画关键帧
+   ============================================= */
+
+@keyframes breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(59, 130, 246, 0.2),
+                0 0 10px rgba(59, 130, 246, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.4),
+                0 0 20px rgba(59, 130, 246, 0.2),
+                0 0 30px rgba(59, 130, 246, 0.1);
+  }
+}
+
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.typing-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  animation: typing-dot 1.4s ease-in-out infinite both;
+}
+
+.typing-dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.animate-breathe {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+
+
+/* 淡入上移动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =============================================
+   液态玻璃边缘高光（用于Header底部、Nav顶部）
+   ============================================= */
+
+.glass-edge-top {
+  position: relative;
+}
+
+.glass-edge-top::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.glass-edge-bottom {
+  position: relative;
+}
+
+.glass-edge-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(59, 130, 246, 0.15),
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* 隐藏滚动条工具类 */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* scrollbar-hide 别名 */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* =============================================
+   悬浮球 & 无边框窗口动画
+   ============================================= */
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 4s linear infinite;
+}
+
+/* 无边框窗口拖动区域 */
+.titlebar-drag {
+  -webkit-app-region: drag;
+}
+
+.titlebar-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* =============================================
+   亮色主题 - Apple macOS 原生窗口风格
+   Light Theme - Apple macOS Native Window Style
+   ============================================= */
+
+[data-theme="light"] {
+  /* 背景色 */
+  --bg-primary: #F5F5F7;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #F0F0F5;
+  --bg-elevated: #FFFFFF;
+
+  /* 主题色 - Apple 蓝 */
+  --primary: #007AFF;
+  --primary-dark: #0051D5;
+  --primary-light: #5AC8FA;
+  --primary-glow: rgba(0, 122, 255, 0.12);
+
+  /* 强调色 */
+  --accent: #32ADE6;
+  --accent-light: #64D2FF;
+  --accent-glow: rgba(50, 173, 230, 0.15);
+
+  /* 文字色 */
+  --text-primary: #1D1D1F;
+  --text-secondary: #6E6E73;
+  --text-tertiary: #86868B;
+  --text-muted: #A1A1A6;
+
+  /* 边框色 */
+  --border: #E5E5EA;
+  --border-light: #D1D1D6;
+
+  /* 状态色 - 适合浅色背景 */
+  --success: #34C759;
+  --success-glow: rgba(52, 199, 89, 0.18);
+  --warning: #FF9500;
+  --danger: #FF3B30;
+
+  /* 液态玻璃 - 浅色版本 */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(0, 0, 0, 0.06);
+
+  /* 特效 */
+  --jarvis-glow: 0 0 20px rgba(0, 122, 255, 0.2);
+  --jarvis-gradient: linear-gradient(135deg, #007AFF, #32ADE6);
+}
+
+/* 亮色主题 - 极光背景（浅色柔和版本） */
+[data-theme="light"] body::before {
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(0, 122, 255, 0.06), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(88, 86, 214, 0.05), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(50, 173, 230, 0.04), transparent 50%);
+}
+
+/* 亮色主题 - 噪点纹理降低透明度 */
+[data-theme="light"] body::after {
+  opacity: 0.015;
+}
+
+/* 亮色主题 - 液态玻璃基础 */
+[data-theme="light"] .liquid-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* 亮色主题 - 液态玻璃卡片 */
+[data-theme="light"] .liquid-glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.05),
+    0 1px 0 rgba(255, 255, 255, 0.6) inset;
+}
+
+[data-theme="light"] .liquid-glass-card:hover {
+  box-shadow:
+    0 8px 32px rgba(0, 122, 255, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.7) inset;
+  border-color: rgba(0, 122, 255, 0.2);
+}
+
+/* 亮色主题 - hover 光泽扫过（浅色版本更柔和） */
+[data-theme="light"] .liquid-glass-card:hover::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 35%,
+    rgba(255, 255, 255, 0.6) 50%,
+    transparent 65%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  background-position: 100% 0%;
+}
+
+/* 亮色主题 - 液态玻璃面板 */
+[data-theme="light"] .liquid-glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.6) inset;
+}
+
+/* 亮色主题 - 液态玻璃弹窗 */
+[data-theme="light"] .liquid-glass-modal {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(50px) saturate(180%);
+  -webkit-backdrop-filter: blur(50px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(0, 122, 255, 0.04),
+    0 1px 0 rgba(255, 255, 255, 0.7) inset;
+}
+
+/* 亮色主题 - 液态玻璃徽章 */
+[data-theme="light"] .liquid-glass-badge {
+  background: rgba(0, 122, 255, 0.08);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(0, 122, 255, 0.18);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 1px 4px rgba(0, 122, 255, 0.06);
+}
+
+/* 亮色主题 - 液态玻璃输入框 */
+[data-theme="light"] .liquid-glass-input {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .liquid-glass-input:focus,
+[data-theme="light"] .liquid-glass-input:focus-within {
+  border-color: rgba(0, 122, 255, 0.35);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 0 0 1px rgba(0, 122, 255, 0.1),
+    0 0 16px rgba(0, 122, 255, 0.08);
+}
+
+/* 亮色主题 - 液态玻璃按钮 */
+[data-theme="light"] .liquid-glass-btn {
+  background: rgba(0, 0, 0, 0.03);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .liquid-glass-btn:hover {
+  background: rgba(0, 122, 255, 0.08);
+  border-color: rgba(0, 122, 255, 0.2);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 2px 12px rgba(0, 122, 255, 0.1);
+}
+
+/* 亮色主题 - 用户消息气泡 */
+[data-theme="light"] .liquid-glass-bubble-user {
+  background: rgba(0, 122, 255, 0.12);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(0, 122, 255, 0.2);
+  box-shadow:
+    0 4px 16px rgba(0, 122, 255, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.5) inset;
+}
+
+/* 亮色主题 - AI 消息气泡 */
+[data-theme="light"] .liquid-glass-bubble-ai {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.04),
+    0 1px 0 rgba(255, 255, 255, 0.6) inset;
+}
+
+/* 亮色主题 - 液态玻璃操作按钮（建议操作等） */
+[data-theme="light"] .liquid-glass-chip {
+  background: rgba(0, 122, 255, 0.06);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(0, 122, 255, 0.15);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 1px 4px rgba(0, 122, 255, 0.05);
+}
+
+[data-theme="light"] .liquid-glass-chip:hover {
+  background: rgba(0, 122, 255, 0.12);
+  border-color: rgba(0, 122, 255, 0.25);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 2px 8px rgba(0, 122, 255, 0.08);
+}
+
+/* 亮色主题 - 滚动条 */
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="light"] * {
+  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+}
+
+/* 亮色主题 - 渐变发光分隔线 */
+[data-theme="light"] .glow-divider {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 122, 255, 0.3),
+    rgba(50, 173, 230, 0.3),
+    transparent
+  );
+}
+
+/* 亮色主题 - 边缘高光 */
+[data-theme="light"] .glass-edge-top::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 0, 0, 0.06),
+    transparent
+  );
+}
+
+[data-theme="light"] .glass-edge-bottom::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 122, 255, 0.2),
+    transparent
+  );
+}
+
+/* =============================================
+   心流状态 · 时停特效 (Time Stop Effect) v3
+   ============================================= */
+
+/* 时停遮罩层 - 覆盖整个应用 */
+.timestop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 暗色滤镜 - 强度适中，不遮挡按钮和圆圈正常色彩 */
+.timestop-filter {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 20, 40, 0.3),
+    rgba(30, 15, 45, 0.25)
+  );
+  backdrop-filter: contrast(1.1) brightness(0.85) saturate(0.85);
+  -webkit-backdrop-filter: contrast(1.1) brightness(0.85) saturate(0.85);
+  opacity: 0;
+}
+
+/* 运行状态 - 淡入 */
+.timestop-filter.is-on {
+  animation: timestop-fadein 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes timestop-fadein {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 结束状态 - 色彩回流（从有滤镜恢复到无滤镜）
+   使用 both：动画开始前立即应用 from 关键帧，避免元素重建时的闪烁 */
+.timestop-filter.is-ending {
+  animation: timestop-restore 1.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes timestop-restore {
+  from {
+    opacity: 1;
+    backdrop-filter: contrast(1.1) brightness(0.85) saturate(0.85);
+    -webkit-backdrop-filter: contrast(1.1) brightness(0.85) saturate(0.85);
+  }
+  to {
+    opacity: 0;
+    backdrop-filter: contrast(1) brightness(1) saturate(1);
+    -webkit-backdrop-filter: contrast(1) brightness(1) saturate(1);
+  }
+}
+
+/* 玻璃碎裂裂纹效果 - 时停结束时 */
+.timestop-cracks {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.timestop-cracks.active {
+  animation: timestop-crack-appear 0.8s ease-out forwards;
+}
+
+@keyframes timestop-crack-appear {
+  from { opacity: 0; transform: scale(0.5); }
+  40% { opacity: 0.3; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.1); }
+}
+
+/* 圆圈扩散动画 - 点击开始时 */
+.flow-circle-expand {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 2px solid rgba(59, 130, 246, 0.6);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9998;
+  animation: flow-expand 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes flow-expand {
+  0% {
+    width: 200px;
+    height: 200px;
+    opacity: 0.8;
+    border-width: 2px;
+  }
+  100% {
+    width: 2000px;
+    height: 2000px;
+    opacity: 0;
+    border-width: 0px;
+  }
+}
+
+/* 心流状态 - 圆形倒计时容器 */
+.flow-timer-circle {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 0 60px rgba(59, 130, 246, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.3s ease;
+}
+
+.flow-timer-circle.running {
+  box-shadow:
+    0 0 80px rgba(59, 130, 246, 0.2),
+    0 0 120px rgba(6, 182, 212, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  animation: flow-pulse 4s ease-in-out infinite;
+}
+
+@keyframes flow-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 80px rgba(59, 130, 246, 0.2),
+      0 0 120px rgba(6, 182, 212, 0.08),
+      0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  }
+  50% {
+    box-shadow:
+      0 0 100px rgba(59, 130, 246, 0.3),
+      0 0 160px rgba(6, 182, 212, 0.12),
+      0 1px 0 rgba(255, 255, 255, 0.08) inset;
+  }
+}
+
+/* 心流状态 - SVG 进度环 */
+.flow-progress-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.flow-progress-ring circle {
+  transition: stroke-dashoffset 1s linear;
+}
+
+/* 心流设置展开菜单 */
+.flow-settings-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.flow-settings-panel.expanded {
+  max-height: 500px;
+}

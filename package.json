@@ -1,20 +1,31 @@
 {
   "name": "jarvis-schedule",
   "private": true,
-  "version": "0.1.0",
-  "type": "module",
+  "version": "0.9.5",
+  "description": "贾维斯智能日程管家",
+  "author": "Jarvis Team",
+  "main": "electron/main.cjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/s1mplest/Jarvis-Schedule.git"
+  },
   "scripts": {
     "dev": "vite --host",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "electron:dev": "cross-env NODE_ENV=development electron electron/main.cjs",
+    "electron:preview": "npm run build && cross-env NODE_ENV=production electron electron/main.cjs",
+    "electron:build": "npm run build && electron-builder",
+    "electron:publish": "npm run build && electron-builder --publish always"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.1.0",
-    "@rollup/rollup-win32-x64-msvc": "^4.62.3",
     "@supabase/supabase-js": "^2.45.0",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
+    "electron-updater": "^6.8.9",
+    "imapflow": "^1.6.5",
     "lucide-react": "^0.441.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -28,9 +39,60 @@
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
     "autoprefixer": "^10.4.20",
+    "cross-env": "^7.0.3",
+    "electron": "^43.2.0",
+    "electron-builder": "^25.1.8",
+    "electron-packager": "^17.1.2",
     "postcss": "^8.4.41",
     "tailwindcss": "^3.4.10",
     "typescript": "^5.5.4",
     "vite": "^5.4.2"
+  },
+  "build": {
+    "appId": "com.jarvis.schedule",
+    "productName": "贾维斯",
+    "copyright": "Copyright © 2025",
+    "directories": {
+      "output": "C:/Users/WIN10/.trae-cn/work/6a6684766a30ee8fc1eb99f2/jarvis-build",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/main.cjs",
+      "electron/preload.cjs",
+      "package.json"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "nodeGypRebuild": false,
+    "buildDependenciesFromSource": false,
+    "compression": "maximum",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "s1mplest",
+        "repo": "Jarvis-Schedule"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "src-tauri/icons/icon.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "贾维斯"
+    }
   }
 }

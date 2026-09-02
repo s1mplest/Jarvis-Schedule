@@ -1,5 +1,15 @@
-node_modules
+﻿node_modules
 dist
 *.local
 .env
 .env.local
+dist-release/
+tmp/
+.trae-html-share-packages/
+tsconfig.tsbuildinfo
+*.log
+
+electron/NeteaseCloudMusicApi/
+electron/NeteaseCloudMusicApi_temp/
+electron/NeteaseCloudMusicApi/
+electron/NeteaseCloudMusicApi_temp/
